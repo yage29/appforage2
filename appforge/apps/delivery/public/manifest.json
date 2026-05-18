@@ -1,0 +1,28 @@
+{
+  "name": "Liefer-App",
+  "short_name": "Liefer-App",
+  "description": "AppForge Liefer-App",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#e8420a",
+  "theme_color": "#e8420a",
+  "orientation": "portrait",
+  "categories": [
+    "business",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "/icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

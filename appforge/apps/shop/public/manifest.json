@@ -1,0 +1,28 @@
+{
+  "name": "Shop",
+  "short_name": "Shop",
+  "description": "AppForge Shop",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#db2777",
+  "theme_color": "#db2777",
+  "orientation": "portrait",
+  "categories": [
+    "business",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "/icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

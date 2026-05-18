@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>AppForge — App einrichten</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}body{background:#06060a;font-family:'DM Sans',sans-serif;color:#f0ede8}@keyframes spin{to{transform:rotate(360deg)}}</style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+<script>
+(function() {
+  if (localStorage.getItem('cookie_consent')) return;
+  var banner = document.createElement('div');
+  banner.id = 'cookie-banner';
+  banner.style.cssText = 'position:fixed;bottom:0;left:0;right:0;background:rgba(10,10,9,0.97);border-top:1px solid rgba(255,255,255,0.08);padding:14px 20px;z-index:99999;font-family:DM Sans,sans-serif;backdrop-filter:blur(12px)';
+  banner.innerHTML = '<div style="max-width:700px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap"><div style="flex:1;font-size:13px;color:rgba(255,255,255,0.65);line-height:1.5">Wir verwenden Cookies für den Betrieb dieser App. Optionale Cookies helfen uns die App zu verbessern.</div><div style="display:flex;gap:8px;flex-shrink:0"><button onclick="cookieConsent(false)" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:7px;padding:7px 14px;font-size:12px;color:rgba(255,255,255,0.6);cursor:pointer">Nur nötige</button><button onclick="cookieConsent(true)" style="background:#7c3aed;border:none;border-radius:7px;padding:7px 14px;font-size:12px;font-weight:600;color:#fff;cursor:pointer">Alle OK</button></div></div>';
+  document.body.appendChild(banner);
+})();
+function cookieConsent(all) {
+  localStorage.setItem('cookie_consent', all ? 'all' : 'necessary');
+  localStorage.setItem('cookie_consent_date', new Date().toISOString());
+  var b = document.getElementById('cookie-banner');
+  if (b) b.remove();
+}
+</script>
+</body>
+</html>

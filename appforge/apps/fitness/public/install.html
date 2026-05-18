@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>App installieren</title>
+  <style>
+    * { box-sizing:border-box; margin:0; padding:0 }
+    body { font-family: -apple-system, 'DM Sans', sans-serif; background: #6d28d922; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px }
+    .card { background:#fff; border-radius:24px; padding:32px 24px; max-width:360px; width:100%; box-shadow:0 8px 40px rgba(0,0,0,0.15); text-align:center }
+    .icon { font-size:64px; margin-bottom:16px }
+    h1 { font-size:22px; font-weight:800; color:#18160f; margin-bottom:8px }
+    .sub { font-size:14px; color:#888; margin-bottom:28px; line-height:1.5 }
+    .step { display:flex; align-items:flex-start; gap:12px; text-align:left; padding:12px 0; border-bottom:1px solid #f0f0f0 }
+    .step:last-child { border-bottom:none }
+    .num { width:28px; height:28px; border-radius:50%; background:#6d28d9; color:#fff; font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px }
+    .step-text { font-size:14px; color:#333; line-height:1.5 }
+    .step-text strong { color:#18160f }
+    .btn { display:block; margin-top:24px; background:#6d28d9; color:#fff; text-decoration:none; border-radius:14px; padding:16px; font-size:16px; font-weight:700; border:none; width:100%; cursor:pointer; font-family:inherit }
+    .btn:active { opacity:0.85 }
+    .platform-ios .android-only { display:none }
+    .platform-android .ios-only { display:none }
+    .or { margin:16px 0; color:#bbb; font-size:13px }
+    .open-btn { display:block; background:#f5f5f5; color:#333; text-decoration:none; border-radius:14px; padding:14px; font-size:14px; font-weight:600; border:none; width:100%; cursor:pointer; font-family:inherit }
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="icon">💪</div>
+    <h1>Fitness-App</h1>
+    <p class="sub">Installiere die App auf deinem Handy — kostenlos, kein App Store nötig.</p>
+
+    <!-- iOS Anleitung -->
+    <div class="ios-only">
+      <div class="step">
+        <div class="num">1</div>
+        <div class="step-text">Tippe unten auf das <strong>Teilen-Symbol</strong> (Quadrat mit Pfeil nach oben ↑)</div>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <div class="step-text">Scrolle und tippe auf <strong>"Zum Home-Bildschirm"</strong></div>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <div class="step-text">Tippe oben rechts auf <strong>"Hinzufügen"</strong> — fertig!</div>
+      </div>
+    </div>
+
+    <!-- Android Anleitung -->
+    <div class="android-only">
+      <div class="step">
+        <div class="num">1</div>
+        <div class="step-text">Tippe oben rechts auf die <strong>drei Punkte ⋮</strong></div>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <div class="step-text">Tippe auf <strong>"App installieren"</strong> oder <strong>"Zum Startbildschirm"</strong></div>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <div class="step-text">Tippe auf <strong>"Installieren"</strong> — fertig!</div>
+      </div>
+    </div>
+
+    <div class="or">— oder —</div>
+    <a href="/" class="open-btn">Direkt im Browser öffnen →</a>
+  </div>
+
+  <script>
+    var ua = navigator.userAgent;
+    var isIOS = /iPhone|iPad|iPod/.test(ua);
+    var isAndroid = /Android/.test(ua);
+    var card = document.getElementById('card');
+
+    if (isIOS) {
+      card.classList.add('platform-ios');
+    } else if (isAndroid) {
+      card.classList.add('platform-android');
+    } else {
+      // Desktop: zeige QR-Code Hinweis
+      card.innerHTML = `
+        <div style="font-size:64px;margin-bottom:16px">💪</div>
+        <h1 style="font-size:22px;font-weight:800;color:#18160f;margin-bottom:8px">Fitness-App</h1>
+        <p style="font-size:14px;color:#888;margin-bottom:24px;line-height:1.5">
+          Scanne diesen QR-Code mit deinem Handy um die App zu installieren.
+        </p>
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" + encodeURIComponent(window.location.href) + "&color=6d28d9&bgcolor=ffffff" style="border-radius:12px;margin-bottom:20px;width:200px;height:200px"/>
+        <a href="/" style="display:block;background:#6d28d9;color:#fff;text-decoration:none;border-radius:14px;padding:14px;font-size:15px;font-weight:700">App öffnen →</a>
+      `;
+    }
+
+    // Wenn bereits als PWA installiert: direkt weiterleiten
+    if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) {
+      window.location.href = '/';
+    }
+  </script>
+</body>
+</html>
